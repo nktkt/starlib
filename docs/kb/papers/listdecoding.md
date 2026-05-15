@@ -9,26 +9,26 @@ status: seeded
 related_concepts:
   - reed-solomon-proximity
 related_modules:
-  - ArkLib/Data/CodingTheory/JohnsonBound/Basic.lean
+  - Starlib/Data/CodingTheory/JohnsonBound/Basic.lean
 ---
 
 # listdecoding
 
 ## At A Glance
 
-`listdecoding` is ArkLib's general list-decoding background reference for the Johnson-bound layer.
+`listdecoding` is Starlib's general list-decoding background reference for the Johnson-bound layer.
 It is one of the main theory references for the reusable coding-theory API rather than a
 protocol-specific paper.
 
-## What ArkLib Uses From This Paper
+## What Starlib Uses From This Paper
 
 - Johnson-bound background for
-  [`ArkLib/Data/CodingTheory/JohnsonBound/Basic.lean`](../../../ArkLib/Data/CodingTheory/JohnsonBound/Basic.lean).
+  [`Starlib/Data/CodingTheory/JohnsonBound/Basic.lean`](../../../Starlib/Data/CodingTheory/JohnsonBound/Basic.lean).
 - General list-decoding terminology that later proximity-gap and Reed-Solomon developments rely on.
 
-## Main ArkLib Touchpoints
+## Main Starlib Touchpoints
 
-- [`ArkLib/Data/CodingTheory/JohnsonBound/Basic.lean`](../../../ArkLib/Data/CodingTheory/JohnsonBound/Basic.lean)
+- [`Starlib/Data/CodingTheory/JohnsonBound/Basic.lean`](../../../Starlib/Data/CodingTheory/JohnsonBound/Basic.lean)
   explicitly says it references theorems from `listdecoding` by default.
 
 ## Version Notes
@@ -36,9 +36,9 @@ protocol-specific paper.
 - Read together with [`codingtheory.md`](codingtheory.md), which is the other main reference cited
   in the Johnson-bound file.
 
-## Known Divergences From ArkLib
+## Known Divergences From Starlib
 
-- ArkLib extracts reusable algebraic and combinatorial statements from the broader list-decoding
+- Starlib extracts reusable algebraic and combinatorial statements from the broader list-decoding
   literature rather than mirroring the book/report structure directly.
 
 ## Open Formalization Gaps

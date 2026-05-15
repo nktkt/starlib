@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a map from ArkLib Lean files to cited BibTeX keys."""
+"""Generate a map from Starlib Lean files to cited BibTeX keys."""
 
 from __future__ import annotations
 

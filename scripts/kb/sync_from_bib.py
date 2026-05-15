@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the normalized bibliography export for the ArkLib knowledge base."""
+"""Generate the normalized bibliography export for the Starlib knowledge base."""
 
 from __future__ import annotations
 

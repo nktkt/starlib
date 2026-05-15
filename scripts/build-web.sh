@@ -6,7 +6,7 @@ echo "Fetching Cache..."
 lake exe cache get
 
 echo "Building Project Documentation..."
-lake build ArkLib:docs
+lake build Starlib:docs
 
 # Build the Blueprint
 if [ -d "blueprint" ]; then

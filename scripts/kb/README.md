@@ -8,7 +8,7 @@ They are intentionally lightweight and use only the Python standard library.
 
 - `sync_from_bib.py` - export `blueprint/src/references.bib` into
   `docs/kb/_generated/references.json`
-- `extract_lean_citations.py` - scan `ArkLib/**/*.lean` and generate
+- `extract_lean_citations.py` - scan `Starlib/**/*.lean` and generate
   `docs/kb/_generated/lean-citations.json`
 - `check_generated.py` - check that the committed generated indexes are fresh
 - `scaffold_paper.py KEY` - create a stub paper page and source metadata file for `KEY`
@@ -25,7 +25,7 @@ python3 ./scripts/kb/sync_from_bib.py
 python3 ./scripts/kb/extract_lean_citations.py
 python3 ./scripts/kb/check_generated.py
 python3 ./scripts/kb/lint.py
-python3 ./scripts/kb/review_context.py --files ArkLib/ProofSystem/Fri/Spec/SingleRound.lean --format review
+python3 ./scripts/kb/review_context.py --files Starlib/ProofSystem/Fri/Spec/SingleRound.lean --format review
 ```
 
 ## Intended Workflow

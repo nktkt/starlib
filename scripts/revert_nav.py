@@ -6,19 +6,19 @@ def revert_nav(directory):
     print(f"Reverting nav in {directory}...")
     
     # Regex to capture the injected div (approximate, should match what inject_nav.py did)
-    # It starts with <div id="arklib-global-nav"> and ends with </div> but has nested divs.
+    # It starts with <div id="starlib-global-nav"> and ends with </div> but has nested divs.
     # Since we know the exact structure we injected, we can look for the specific block.
     # However, simple string replacement of the specific block is safer?
     # Or just Regex with dotall?
     
     # The block structure from inject_nav.py:
-    # <div id="arklib-global-nav"> ... </div>
+    # <div id="starlib-global-nav"> ... </div>
     # It accounts for about 12 lines.
     
     # Let's use a robust strategy:
-    # Find <div id="arklib-global-nav"> and find the matching closing </div> (it's the first one that closes the outer div).
+    # Find <div id="starlib-global-nav"> and find the matching closing </div> (it's the first one that closes the outer div).
     # Actually, simpler: we know we injected it immediately after <body>.
-    # So we can look for <body><div id="arklib-global-nav">...</div>
+    # So we can look for <body><div id="starlib-global-nav">...</div>
     
     # Or even simpler: Use the same HTML string template but with regex for the relative paths.
     
@@ -27,7 +27,7 @@ def revert_nav(directory):
     # This regex attempts to match the div block. 
     # Non-greedy match until the closing </div> of the outer div is risky if nested divs are present.
     # But our injected HTML has nested divs. 
-    # The structure is: <div id="arklib-global-nav">...<div class="container">...</div>...</div>
+    # The structure is: <div id="starlib-global-nav">...<div class="container">...</div>...</div>
     # So there are 2 closing divs.
     
     # Let's just read the file lines and filter out the range.
@@ -45,7 +45,7 @@ def revert_nav(directory):
                     
                     # Remove Nav Div
                     # We look for the start marker
-                    start_marker = '<div id="arklib-global-nav">'
+                    start_marker = '<div id="starlib-global-nav">'
                     if start_marker in content:
                         start_idx = content.find(start_marker)
                         # We need to find the end. 

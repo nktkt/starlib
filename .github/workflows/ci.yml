@@ -30,7 +30,7 @@ jobs:
           echo "BUILD_TIMING_RESULTS=$RUNNER_TEMP/build-timing.jsonl" >> "$GITHUB_ENV"
           echo "BUILD_TIMING_LOG_DIR=$RUNNER_TEMP/build-timing-logs" >> "$GITHUB_ENV"
           echo "BUILD_TIMING_ARTIFACT_DIR=$RUNNER_TEMP/build-timing-artifact" >> "$GITHUB_ENV"
-          echo "BUILD_TIMING_ARTIFACT_NAME=arklib-build-timing-data" >> "$GITHUB_ENV"
+          echo "BUILD_TIMING_ARTIFACT_NAME=starlib-build-timing-data" >> "$GITHUB_ENV"
           echo "BUILD_TIMING_BASELINE_DIR=$RUNNER_TEMP/build-timing-baseline" >> "$GITHUB_ENV"
           echo "BUILD_TIMING_REPORT=$RUNNER_TEMP/build-timing.md" >> "$GITHUB_ENV"
           echo "BUILD_TIMING_COMMENT=$RUNNER_TEMP/build-timing-comment.md" >> "$GITHUB_ENV"
@@ -252,7 +252,7 @@ jobs:
           fi
           cat "$BUILD_TIMING_REPORT" >> "$GITHUB_STEP_SUMMARY"
           {
-            echo '<!-- arklib-build-timing-report -->'
+            echo '<!-- starlib-build-timing-report -->'
             echo
             cat "$BUILD_TIMING_REPORT"
           } > "$BUILD_TIMING_COMMENT"

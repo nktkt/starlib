@@ -1,4 +1,4 @@
-# ArkLib Skills
+# Starlib Skills
 
 This directory holds reusable cross-cutting workflows that are not tied to one subsystem or one
 part of the repo.

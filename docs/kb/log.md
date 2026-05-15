@@ -31,7 +31,7 @@ Seeded the first repository-local paper pages for currently active or already ci
 ## [2026-04-15] seed | citation coverage stubs
 
 Scaffolded paper pages and source metadata for the remaining citation keys currently used in
-`ArkLib/**/*.lean`:
+`Starlib/**/*.lean`:
 
 - `AHIV22`
 - `BSS08`
@@ -67,7 +67,7 @@ untracked file.
 
 ## [2026-04-15] refine | high-value paper pages
 
-Replaced initial stubs with ArkLib-specific summaries for:
+Replaced initial stubs with Starlib-specific summaries for:
 
 - `AHIV22`
 - `LFKN92`
@@ -88,7 +88,7 @@ changed Lean files, with output shaped for `.github/workflows/review.yml`.
 
 ## [2026-04-15] refine | second paper-page batch
 
-Replaced initial stubs with ArkLib-specific summaries for:
+Replaced initial stubs with Starlib-specific summaries for:
 
 - `JM24`
 - `LPS24`
@@ -103,7 +103,7 @@ This improves the KB coverage for the `AGM`, `Data/Hash`, `ProofSystem/Stir`, an
 
 ## [2026-04-15] refine | final cited-paper stubs
 
-Replaced the remaining cited-paper stubs with ArkLib-specific summaries for:
+Replaced the remaining cited-paper stubs with Starlib-specific summaries for:
 
 - `PS94`
 - `Spi95`
@@ -125,7 +125,7 @@ list-decoding branch.
 
 ## [2026-05-03] prove | BCIKS20 function-field regularity API
 
-Updated `ArkLib/Data/Polynomial/RationalFunctions.lean` with an explicit function-field `T`
+Updated `Starlib/Data/Polynomial/RationalFunctions.lean` with an explicit function-field `T`
 variable, regular-element closure lemmas, and a concrete low-degree `ξ` regularity helper.
 The Appendix A rational-functions audit now records this as the next denominator-clearing layer
 toward `ClaimA2.ξ_regular`.

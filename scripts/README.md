@@ -1,6 +1,6 @@
-# ArkLib Scripts 
+# Starlib Scripts 
 
-This directory contains various utility scripts for the ArkLib project.
+This directory contains various utility scripts for the Starlib project.
 
 ## Available Scripts
 
@@ -8,8 +8,8 @@ This directory contains various utility scripts for the ArkLib project.
 - **`validate.sh`** - Recommended convenience wrapper for routine local validation
 - **`build-project.sh`** - Compile-only helper (`lake build`)
 - **`build_timing_report.sh`** - CI timing/report helper for clean builds, warm rebuilds, and the validation wrapper
-- **`update-lib.sh`** - Update ArkLib.lean with all imports from source files
-- **`check-imports.sh`** - Check if ArkLib.lean is up to date with all imports
+- **`update-lib.sh`** - Update Starlib.lean with all imports from source files
+- **`check-imports.sh`** - Check if Starlib.lean is up to date with all imports
 - **`check-warning-log.py`** - Fail on scoped warning classes found in a captured build log
 - **`check-docs-integrity.py`** - Check docs links and the `CLAUDE.md` symlink
 - **`lint-style.py`** - Python-based style linting
@@ -17,7 +17,7 @@ This directory contains various utility scripts for the ArkLib project.
 
 ### Dependency Analysis
 - **`dependency_analysis/`** - Complete dependency analysis toolkit
-  - Generate dependency graphs for all ArkLib modules
+  - Generate dependency graphs for all Starlib modules
   - Interactive exploration of dependencies
   - Visual representations (PNG, SVG)
   - See `dependency_analysis/README.md` for detailed usage
@@ -25,7 +25,7 @@ This directory contains various utility scripts for the ArkLib project.
 ### Knowledge Base
 - **`kb/`** - Scripts for syncing and inspecting the repository knowledge base
   - Export bibliography metadata
-  - Extract citation usage from `ArkLib/**/*.lean`
+  - Extract citation usage from `Starlib/**/*.lean`
   - Scaffold paper pages and lint KB structure
   - Resolve review context from cited keys or changed Lean files
   - See `kb/README.md` for usage
@@ -67,7 +67,7 @@ bash scripts/build_timing_report.sh --help
 
 ### Update Library Imports
 ```bash
-# Update ArkLib.lean with all imports
+# Update Starlib.lean with all imports
 ./scripts/update-lib.sh
 
 # Check if imports are up to date
@@ -85,7 +85,7 @@ python3 ./scripts/kb/sync_from_bib.py
 python3 ./scripts/kb/extract_lean_citations.py
 python3 ./scripts/kb/check_generated.py
 python3 ./scripts/kb/lint.py
-python3 ./scripts/kb/review_context.py --files ArkLib/ProofSystem/Fri/Spec/SingleRound.lean
+python3 ./scripts/kb/review_context.py --files Starlib/ProofSystem/Fri/Spec/SingleRound.lean
 ```
 
 ### `build_timing_report.sh`
@@ -105,10 +105,10 @@ baseline without rerunning that baseline in the same job. This supports
 
 ## Notes
 
-- Most scripts should be run from the ArkLib root directory
+- Most scripts should be run from the Starlib root directory
 - Python scripts require the virtual environment to be activated
 - Some scripts may require specific Lean toolchain versions
 - `validate.sh` is the recommended local wrapper; use the lower-level scripts directly when you
   want to run or debug one piece in isolation
-- `validate.sh` currently enforces a zero non-`sorry` warning budget under `ArkLib/Data/**`
-- New `ArkLib/**/*.lean` files must be staged before `update-lib.sh` or `check-imports.sh`
+- `validate.sh` currently enforces a zero non-`sorry` warning budget under `Starlib/Data/**`
+- New `Starlib/**/*.lean` files must be staged before `update-lib.sh` or `check-imports.sh`

@@ -9,41 +9,41 @@ status: seeded
 related_concepts:
   - reed-solomon-proximity
 related_modules:
-  - ArkLib/ProofSystem/Stir
-  - ArkLib/Data/CodingTheory/ListDecodability.lean
+  - Starlib/ProofSystem/Stir
+  - Starlib/Data/CodingTheory/ListDecodability.lean
 ---
 
 # ACFY24stir
 
 ## At A Glance
 
-`ACFY24stir` is the current STIR reference cited across ArkLib's `ProofSystem/Stir` subtree.
+`ACFY24stir` is the current STIR reference cited across Starlib's `ProofSystem/Stir` subtree.
 It is the main KB landing page for STIR-specific protocol work and its interaction with the
 underlying Reed-Solomon proximity and list-decoding machinery.
 
-## What ArkLib Uses From This Paper
+## What Starlib Uses From This Paper
 
 - Protocol-level context for the STIR formalization.
 - STIR-specific theorem references in the `ProofSystem/Stir` subtree.
 - Comparison context for list-decoding and Reed-Solomon proximity notions shared with WHIR and
   `BCIKS20`.
 
-## Main ArkLib Touchpoints
+## Main Starlib Touchpoints
 
-- [`ArkLib/Data/CodingTheory/ListDecodability.lean`](../../../ArkLib/Data/CodingTheory/ListDecodability.lean)
-- [`ArkLib/ProofSystem/Stir/Combine.lean`](../../../ArkLib/ProofSystem/Stir/Combine.lean)
-- [`ArkLib/ProofSystem/Stir/MainThm.lean`](../../../ArkLib/ProofSystem/Stir/MainThm.lean)
-- [`ArkLib/ProofSystem/Stir/OutOfDomSmpl.lean`](../../../ArkLib/ProofSystem/Stir/OutOfDomSmpl.lean)
-- [`ArkLib/ProofSystem/Stir/ProximityGap.lean`](../../../ArkLib/ProofSystem/Stir/ProximityGap.lean)
+- [`Starlib/Data/CodingTheory/ListDecodability.lean`](../../../Starlib/Data/CodingTheory/ListDecodability.lean)
+- [`Starlib/ProofSystem/Stir/Combine.lean`](../../../Starlib/ProofSystem/Stir/Combine.lean)
+- [`Starlib/ProofSystem/Stir/MainThm.lean`](../../../Starlib/ProofSystem/Stir/MainThm.lean)
+- [`Starlib/ProofSystem/Stir/OutOfDomSmpl.lean`](../../../Starlib/ProofSystem/Stir/OutOfDomSmpl.lean)
+- [`Starlib/ProofSystem/Stir/ProximityGap.lean`](../../../Starlib/ProofSystem/Stir/ProximityGap.lean)
 
 ## Version Notes
 
 - This page tracks the STIR conference-version key currently present in `references.bib`.
 - Keep separate from WHIR-related keys even when the coding-theory prerequisites overlap.
 
-## Known Divergences From ArkLib
+## Known Divergences From Starlib
 
-- ArkLib expresses much of the reusable mathematics in shared coding-theory modules rather than in
+- Starlib expresses much of the reusable mathematics in shared coding-theory modules rather than in
   STIR-only files.
 - As a result, not every paper notion will appear first in the `ProofSystem/Stir` subtree.
 

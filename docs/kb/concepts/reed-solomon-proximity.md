@@ -1,7 +1,7 @@
 # Reed-Solomon Proximity
 
 This page is the KB landing page for Reed-Solomon proximity, correlated agreement, and nearby
-coding-theory machinery as formalized in ArkLib.
+coding-theory machinery as formalized in Starlib.
 
 ## Core References
 
@@ -10,13 +10,13 @@ coding-theory machinery as formalized in ArkLib.
 - [`../papers/ACFY24stir.md`](../papers/ACFY24stir.md) - STIR protocol context built on the same
   surrounding coding-theory ecosystem.
 
-## Main ArkLib Touchpoints
+## Main Starlib Touchpoints
 
-- [`../../../ArkLib/Data/CodingTheory/ProximityGap/Basic.lean`](../../../ArkLib/Data/CodingTheory/ProximityGap/Basic.lean)
-- [`../../../ArkLib/Data/CodingTheory/ProximityGap/BCIKS20`](../../../ArkLib/Data/CodingTheory/ProximityGap/BCIKS20)
-- [`../../../ArkLib/Data/CodingTheory/ReedSolomon.lean`](../../../ArkLib/Data/CodingTheory/ReedSolomon.lean)
-- [`../../../ArkLib/ProofSystem/Whir`](../../../ArkLib/ProofSystem/Whir)
-- [`../../../ArkLib/ProofSystem/Stir/ProximityGap.lean`](../../../ArkLib/ProofSystem/Stir/ProximityGap.lean)
+- [`../../../Starlib/Data/CodingTheory/ProximityGap/Basic.lean`](../../../Starlib/Data/CodingTheory/ProximityGap/Basic.lean)
+- [`../../../Starlib/Data/CodingTheory/ProximityGap/BCIKS20`](../../../Starlib/Data/CodingTheory/ProximityGap/BCIKS20)
+- [`../../../Starlib/Data/CodingTheory/ReedSolomon.lean`](../../../Starlib/Data/CodingTheory/ReedSolomon.lean)
+- [`../../../Starlib/ProofSystem/Whir`](../../../Starlib/ProofSystem/Whir)
+- [`../../../Starlib/ProofSystem/Stir/ProximityGap.lean`](../../../Starlib/ProofSystem/Stir/ProximityGap.lean)
 
 ## Notes
 

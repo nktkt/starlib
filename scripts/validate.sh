@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Recommended convenience wrapper for routine local validation in ArkLib.
+# Recommended convenience wrapper for routine local validation in Starlib.
 
 set -euo pipefail
 
@@ -17,7 +17,7 @@ Usage: ./scripts/validate.sh [--lint] [--docs] [--site]
 
 Default checks:
   - lake build
-  - fail on non-`sorry` warnings under ArkLib/Data/
+  - fail on non-`sorry` warnings under Starlib/Data/
   - ./scripts/check-imports.sh
   - python3 ./scripts/check-docs-integrity.py
   - python3 ./scripts/kb/check_generated.py
@@ -25,7 +25,7 @@ Default checks:
 
 Optional checks:
   --lint   Run ./scripts/lint-style.sh
-  --docs   Run DISABLE_EQUATIONS=1 lake build ArkLib:docs
+  --docs   Run DISABLE_EQUATIONS=1 lake build Starlib:docs
   --site   Run ./scripts/build-web.sh (implies --docs)
 EOF
 }
@@ -54,7 +54,7 @@ for arg in "$@"; do
   esac
 done
 
-build_log="$(mktemp "${TMPDIR:-/tmp}/arklib-validate-build.XXXXXX")"
+build_log="$(mktemp "${TMPDIR:-/tmp}/starlib-validate-build.XXXXXX")"
 cleanup() {
   rm -f "$build_log"
 }
@@ -66,9 +66,9 @@ lake build 2>&1 | tee "$build_log"
 echo ""
 echo "# Checking Data warning budget"
 python3 ./scripts/check-warning-log.py "$build_log" \
-  --path-prefix ArkLib/Data/ \
+  --path-prefix Starlib/Data/ \
   --exclude-substring 'declaration uses `sorry`' \
-  --label 'ArkLib/Data non-sorry warnings'
+  --label 'Starlib/Data non-sorry warnings'
 
 echo ""
 echo "# Checking umbrella imports"
@@ -92,7 +92,7 @@ fi
 if (( run_docs )); then
   echo ""
   echo "# Building API docs"
-  DISABLE_EQUATIONS=1 lake build ArkLib:docs
+  DISABLE_EQUATIONS=1 lake build Starlib:docs
 fi
 
 if (( run_site )); then

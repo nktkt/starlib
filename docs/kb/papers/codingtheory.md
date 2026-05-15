@@ -9,27 +9,27 @@ status: seeded
 related_concepts:
   - reed-solomon-proximity
 related_modules:
-  - ArkLib/Data/CodingTheory/JohnsonBound/Basic.lean
+  - Starlib/Data/CodingTheory/JohnsonBound/Basic.lean
 ---
 
 # codingtheory
 
 ## At A Glance
 
-`codingtheory` is ArkLib's broad textbook-style coding-theory reference paired with
+`codingtheory` is Starlib's broad textbook-style coding-theory reference paired with
 `listdecoding` in the Johnson-bound layer.
 It provides background for alphabet-free and classical coding-theory statements used in reusable
 support modules.
 
-## What ArkLib Uses From This Paper
+## What Starlib Uses From This Paper
 
 - Background and comparative reference for
-  [`ArkLib/Data/CodingTheory/JohnsonBound/Basic.lean`](../../../ArkLib/Data/CodingTheory/JohnsonBound/Basic.lean).
+  [`Starlib/Data/CodingTheory/JohnsonBound/Basic.lean`](../../../Starlib/Data/CodingTheory/JohnsonBound/Basic.lean).
 - General coding-theory framing for statements that are not tied to a single cryptographic protocol.
 
-## Main ArkLib Touchpoints
+## Main Starlib Touchpoints
 
-- [`ArkLib/Data/CodingTheory/JohnsonBound/Basic.lean`](../../../ArkLib/Data/CodingTheory/JohnsonBound/Basic.lean)
+- [`Starlib/Data/CodingTheory/JohnsonBound/Basic.lean`](../../../Starlib/Data/CodingTheory/JohnsonBound/Basic.lean)
   cites `codingtheory` directly and uses it for the alphabet-free Johnson-bound discussion.
 
 ## Version Notes
@@ -38,9 +38,9 @@ support modules.
 - Reviewers should expect it to serve as mathematical background rather than as a protocol-specific
   theorem source.
 
-## Known Divergences From ArkLib
+## Known Divergences From Starlib
 
-- ArkLib packages the mathematics into reusable Lean APIs and concrete finitary statements, not as
+- Starlib packages the mathematics into reusable Lean APIs and concrete finitary statements, not as
   textbook exposition.
 
 ## Open Formalization Gaps

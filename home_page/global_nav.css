@@ -1,5 +1,5 @@
 /* Global navigation bar */
-#arklib-global-nav {
+#starlib-global-nav {
     background-color: rgba(15, 23, 42, 0.98);
     /* Less transparent for readability */
     border-bottom: 1px solid rgba(148, 163, 184, 0.1);
@@ -16,7 +16,7 @@
     left: 0;
 }
 
-#arklib-global-nav .container {
+#starlib-global-nav .container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 2rem;
@@ -26,18 +26,18 @@
     align-items: center;
 }
 
-#arklib-global-nav .logo {
+#starlib-global-nav .logo {
     font-size: 1.1rem;
     font-weight: 700;
     color: #f8fafc;
     text-decoration: none;
     letter-spacing: -0.025em;
-    /* Optional: Hide ArkLib logo if it feels redundant with docs header, 
+    /* Optional: Hide Starlib logo if it feels redundant with docs header, 
        but keeping it consistent with landing page is usually better. 
        Let's keep it but make it subtle. */
 }
 
-#arklib-global-nav .nav-links a {
+#starlib-global-nav .nav-links a {
     color: #94a3b8;
     text-decoration: none;
     margin-left: 1.5rem;
@@ -46,7 +46,7 @@
     font-weight: 500;
 }
 
-#arklib-global-nav .nav-links a:hover {
+#starlib-global-nav .nav-links a:hover {
     color: #818cf8;
 }
 
@@ -75,7 +75,7 @@ nav.nav {
 
 /* Adjustments for mobile if needed */
 @media (max-width: 768px) {
-    #arklib-global-nav .nav-links {
+    #starlib-global-nav .nav-links {
         display: none;
     }
 }

@@ -8,27 +8,27 @@ canonical_url: https://eprint.iacr.org/2023/323
 source_metadata: ../sources/Poseidon2/metadata.yml
 status: seeded
 related_modules:
-  - ArkLib/Data/Hash/Poseidon2.lean
+  - Starlib/Data/Hash/Poseidon2.lean
 ---
 
 # Poseidon2
 
 ## At A Glance
 
-`Poseidon2` is ArkLib's reference for the Poseidon2 hash function.
+`Poseidon2` is Starlib's reference for the Poseidon2 hash function.
 The current repository usage is implementation-oriented: a Lean translation of a reference
 implementation over the `KoalaBear` field.
 
-## What ArkLib Uses From This Paper
+## What Starlib Uses From This Paper
 
 - The hash-function specification context for
-  [`ArkLib/Data/Hash/Poseidon2.lean`](../../../ArkLib/Data/Hash/Poseidon2.lean).
+  [`Starlib/Data/Hash/Poseidon2.lean`](../../../Starlib/Data/Hash/Poseidon2.lean).
 - Parameter and implementation background for the translated reference constants and round
   structure.
 
-## Main ArkLib Touchpoints
+## Main Starlib Touchpoints
 
-- [`ArkLib/Data/Hash/Poseidon2.lean`](../../../ArkLib/Data/Hash/Poseidon2.lean) is the current
+- [`Starlib/Data/Hash/Poseidon2.lean`](../../../Starlib/Data/Hash/Poseidon2.lean) is the current
   landing module and cites `Poseidon2` directly.
 
 ## Version Notes
@@ -37,10 +37,10 @@ implementation over the `KoalaBear` field.
   implementation from `leanEthereum/leanSpec`, not a fresh derivation from the paper alone.
 - Reviewers should therefore consider both the paper and the upstream implementation lineage.
 
-## Known Divergences From ArkLib
+## Known Divergences From Starlib
 
 - The current file is a reference implementation translation, not yet a proof-oriented theory file.
-- ArkLib presently uses a concrete base field and hard-coded constants rather than a maximally
+- Starlib presently uses a concrete base field and hard-coded constants rather than a maximally
   abstract hash-function interface.
 
 ## Open Formalization Gaps

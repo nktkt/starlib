@@ -1,6 +1,6 @@
-# ArkLib Knowledge Base
+# Starlib Knowledge Base
 
-This directory is ArkLib's persistent knowledge base for papers, concepts, audits, and filed
+This directory is Starlib's persistent knowledge base for papers, concepts, audits, and filed
 research/review notes.
 
 Use this directory for substantive reference content.
@@ -11,10 +11,10 @@ Use [`../wiki/README.md`](../wiki/README.md) for operational guidance about work
 The knowledge base exists to make paper-driven work easier for both humans and agents.
 It should help with:
 
-- understanding what a cited paper contributes to ArkLib;
+- understanding what a cited paper contributes to Starlib;
 - mapping a Lean citation key to a repository-local summary page;
 - giving review workflows a stable repository path for paper context;
-- recording durable paper-to-ArkLib audits and comparisons;
+- recording durable paper-to-Starlib audits and comparisons;
 - filing high-value answers that would otherwise be lost in chat history.
 
 ## Quick Start
@@ -24,7 +24,7 @@ If you only need the practical workflow:
 1. If a Lean file cites `[KEY]`, start at `docs/kb/papers/KEY.md`.
 2. If that page does not exist yet, add the BibTeX entry first if needed, then scaffold the paper
    page and source metadata.
-3. If your PR changes how ArkLib uses or interprets a paper, update the corresponding KB page in
+3. If your PR changes how Starlib uses or interprets a paper, update the corresponding KB page in
    the same PR.
 4. Before sending a paper-driven PR for review, attach the relevant KB paper pages or use
    `python3 ./scripts/kb/review_context.py`.
@@ -35,7 +35,7 @@ Useful commands:
 python3 ./scripts/kb/sync_from_bib.py
 python3 ./scripts/kb/extract_lean_citations.py
 python3 ./scripts/kb/lint.py
-python3 ./scripts/kb/review_context.py --files ArkLib/ProofSystem/Whir/ProximityGen.lean --format review
+python3 ./scripts/kb/review_context.py --files Starlib/ProofSystem/Whir/ProximityGen.lean --format review
 ```
 
 ## When To Touch The KB
@@ -44,7 +44,7 @@ You should usually update `docs/kb/` when:
 
 - you add a new citation key to a Lean file;
 - you add a substantial new paper-driven development;
-- you discover that the current paper page is missing an important ArkLib touchpoint;
+- you discover that the current paper page is missing an important Starlib touchpoint;
 - you produce a durable theorem matrix, comparison, or review note that will help future work.
 
 You usually do not need to update `docs/kb/` for:
@@ -72,12 +72,12 @@ If a paper is cited in Lean as `[KEY]`, the preferred landing page for it is:
 - [`log.md`](log.md) - append-only chronology of KB changes and ingests.
 - [`papers/`](papers/README.md) - canonical paper pages for cited or active BibTeX keys.
 - [`concepts/`](concepts/README.md) - cross-paper topic pages.
-- [`audits/`](audits/README.md) - source-to-ArkLib comparison artifacts.
+- [`audits/`](audits/README.md) - source-to-Starlib comparison artifacts.
 - [`queries/`](queries/README.md) - filed answers to recurring research/review questions.
 - [`sources/`](sources/README.md) - metadata and optional local source artifacts.
 - [`_generated/references.json`](_generated/references.json) - normalized bibliography export.
 - [`_generated/lean-citations.json`](_generated/lean-citations.json) - generated citation map from
-  `ArkLib/**/*.lean`.
+  `Starlib/**/*.lean`.
 
 ## How To Read The KB
 
@@ -93,12 +93,12 @@ If you are unsure where to start, use [`index.md`](index.md) first.
 ## Maintenance Contract
 
 - `blueprint/src/references.bib` remains the bibliographic source of truth.
-- `docs/kb/` is the source of truth for ArkLib-specific synthesis and cross-linking.
-- Paper pages should describe what ArkLib uses from a paper, not merely restate the abstract.
+- `docs/kb/` is the source of truth for Starlib-specific synthesis and cross-linking.
+- Paper pages should describe what Starlib uses from a paper, not merely restate the abstract.
 - Prefer stable, reviewable markdown over ad hoc scratch notes.
 - If a PR introduces a new paper citation key that matters to active work, add or scaffold the
   corresponding paper page in the same PR when practical.
-- If a PR substantially changes ArkLib's interpretation, coverage, or formalization status for a
+- If a PR substantially changes Starlib's interpretation, coverage, or formalization status for a
   paper, update the corresponding KB page or audit page in the same PR.
 
 ## Source Policy
@@ -117,7 +117,7 @@ If you are unsure where to start, use [`index.md`](index.md) first.
 ### I found `[KEY]` in a Lean file and want context
 
 1. Open `docs/kb/papers/KEY.md`.
-2. Read the `Main ArkLib Touchpoints` section.
+2. Read the `Main Starlib Touchpoints` section.
 3. Follow links to any concept or audit pages if the work spans several files.
 
 ### I am adding a new cited paper
@@ -125,12 +125,12 @@ If you are unsure where to start, use [`index.md`](index.md) first.
 1. Add the BibTeX entry in `blueprint/src/references.bib`.
 2. Run `python3 ./scripts/kb/sync_from_bib.py`.
 3. Run `python3 ./scripts/kb/scaffold_paper.py KEY`.
-4. Replace the stub page with an ArkLib-specific summary.
+4. Replace the stub page with an Starlib-specific summary.
 5. Run `python3 ./scripts/kb/lint.py`.
 
 ### I am updating a paper-backed development
 
-1. Update the paper page if ArkLib's interpretation, scope, or touchpoints changed.
+1. Update the paper page if Starlib's interpretation, scope, or touchpoints changed.
 2. If the change is theorem-by-theorem or gap-analysis heavy, add or update an audit page.
 3. Append a short entry to [`log.md`](log.md) if the KB changed in a durable way.
 
@@ -163,7 +163,7 @@ Better, when practical:
 - regenerate `docs/kb/_generated/lean-citations.json`
 - add the new page to [`index.md`](index.md)
 - append a short entry to [`log.md`](log.md)
-- replace any stub text with an ArkLib-specific summary before merge
+- replace any stub text with an Starlib-specific summary before merge
 
 ### Investigate a paper-driven PR
 
@@ -187,7 +187,7 @@ python3 ./scripts/kb/scaffold_paper.py NEWKEY
 3. Edit:
    - `docs/kb/papers/NEWKEY.md`
    - `docs/kb/sources/NEWKEY/metadata.yml`
-4. Add ArkLib-specific touchpoints and notes.
+4. Add Starlib-specific touchpoints and notes.
 5. Run:
 
 ```bash
@@ -197,11 +197,11 @@ python3 ./scripts/check-docs-integrity.py
 
 ### Example: use the KB during review
 
-If a PR changes `ArkLib/ProofSystem/Whir/ProximityGen.lean`, run:
+If a PR changes `Starlib/ProofSystem/Whir/ProximityGen.lean`, run:
 
 ```bash
 python3 ./scripts/kb/review_context.py \
-  --files ArkLib/ProofSystem/Whir/ProximityGen.lean \
+  --files Starlib/ProofSystem/Whir/ProximityGen.lean \
   --format review
 ```
 

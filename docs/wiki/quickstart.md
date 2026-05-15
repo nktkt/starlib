@@ -26,7 +26,7 @@ lake exe cache get
 ./scripts/validate.sh
 ```
 
-### Added, renamed, or deleted files under `ArkLib/`
+### Added, renamed, or deleted files under `Starlib/`
 
 ```bash
 git add path/to/newfile.lean
@@ -34,7 +34,7 @@ git add path/to/newfile.lean
 ```
 
 `./scripts/update-lib.sh` only considers tracked files, and now fails fast if untracked
-`ArkLib/**/*.lean` files are present.
+`Starlib/**/*.lean` files are present.
 
 ### Lean-heavy refactors or cleanup
 
@@ -87,7 +87,7 @@ lake build
 python3 ./scripts/check-docs-integrity.py
 ```
 
-If you specifically need to regenerate `ArkLib.lean`, use:
+If you specifically need to regenerate `Starlib.lean`, use:
 
 ```bash
 ./scripts/update-lib.sh
@@ -106,7 +106,7 @@ python3 -m pip install leanblueprint
   clean build, a warm rebuild, and the `./scripts/validate.sh` path, then
   uploads timing artifacts and posts a comparison report on same-repo PRs.
 - [`../../.github/workflows/check-imports.yml`](../../.github/workflows/check-imports.yml)
-  checks that `ArkLib.lean` matches the tracked source tree.
+  checks that `Starlib.lean` matches the tracked source tree.
 - [`../../.github/workflows/docs-integrity.yml`](../../.github/workflows/docs-integrity.yml)
   checks local markdown links and the `CLAUDE.md` symlink.
 

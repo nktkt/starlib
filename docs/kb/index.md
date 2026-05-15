@@ -1,22 +1,22 @@
 # Knowledge Base Index
 
-This is the main catalog for ArkLib's knowledge base.
+This is the main catalog for Starlib's knowledge base.
 
 ## Generated Registries
 
 - [`_generated/references.json`](_generated/references.json) - normalized export of
   `blueprint/src/references.bib`.
 - [`_generated/lean-citations.json`](_generated/lean-citations.json) - generated map from
-  `ArkLib/**/*.lean` to cited BibTeX keys.
+  `Starlib/**/*.lean` to cited BibTeX keys.
 
 ## Paper Pages
 
-- [`papers/ACFY24.md`](papers/ACFY24.md) - WHIR ePrint paper and its ArkLib touchpoints in
+- [`papers/ACFY24.md`](papers/ACFY24.md) - WHIR ePrint paper and its Starlib touchpoints in
   `ReedSolomon` and `ProofSystem/Whir`.
 - [`papers/ACFY24stir.md`](papers/ACFY24stir.md) - STIR paper page for the active
   `ProofSystem/Stir` development.
 - [`papers/BCIKS20.md`](papers/BCIKS20.md) - proximity gaps for Reed-Solomon codes and the main
-  coding-theory formalization it drives in ArkLib.
+  coding-theory formalization it drives in Starlib.
 - [`papers/BCS16.md`](papers/BCS16.md) - original IOP reference used by the core oracle-reduction
   layer.
 - [`papers/BBS24.md`](papers/BBS24.md) - formal verification reference for sum-check.
@@ -24,19 +24,19 @@ This is the main catalog for ArkLib's knowledge base.
   development.
 
 The paper index now also includes scaffolded landing pages for all other citation keys currently
-used in `ArkLib/**/*.lean`, including:
+used in `Starlib/**/*.lean`, including:
 
 - `AHIV22`, `BSS08`, `FRI1216`, `GWZC19`, `JM24`, `LFKN92`, `LPS24`, `PS94`, `Poseidon2`,
   `STIR2005`, `Spi95`, `codingtheory`, and `listdecoding`.
 
 ## Concept Pages
 
-- [`concepts/interactive-oracle-proofs.md`](concepts/interactive-oracle-proofs.md) - how ArkLib's
+- [`concepts/interactive-oracle-proofs.md`](concepts/interactive-oracle-proofs.md) - how Starlib's
   oracle-reduction abstractions relate to IOP terminology and references.
 - [`concepts/polishchuk-spielman-lineage.md`](concepts/polishchuk-spielman-lineage.md) - corrected
-  versus original source lineage for the Polishchuk-Spielman lemma in ArkLib.
+  versus original source lineage for the Polishchuk-Spielman lemma in Starlib.
 - [`concepts/reed-solomon-proximity.md`](concepts/reed-solomon-proximity.md) - proximity gaps,
-  WHIR/STIR context, and the main ArkLib coding-theory entry points.
+  WHIR/STIR context, and the main Starlib coding-theory entry points.
 
 ## Audit Pages
 
@@ -45,7 +45,7 @@ used in `ArkLib/**/*.lean`, including:
 - [`audits/bciks20-appendix-a-rational-functions.md`](audits/bciks20-appendix-a-rational-functions.md)
   - status matrix for the rational-function and Hensel-lifting layer used by `BCIKS20`.
 - [`audits/open-problems-list-decoding-and-correlated-agreement.md`](audits/open-problems-list-decoding-and-correlated-agreement.md)
-  - detailed paper-to-ArkLib matrix for *Open Problems in List Decoding and Correlated Agreement*
+  - detailed paper-to-Starlib matrix for *Open Problems in List Decoding and Correlated Agreement*
     (dated April 8, 2026).
 
 ## Query Pages

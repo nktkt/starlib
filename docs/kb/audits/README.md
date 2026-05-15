@@ -1,11 +1,11 @@
 # Audit Pages
 
-Audit pages are persistent comparison artifacts between an external source and ArkLib's current
+Audit pages are persistent comparison artifacts between an external source and Starlib's current
 formalization state.
 
 Use this directory for:
 
-- paper-to-ArkLib theorem matrices;
+- paper-to-Starlib theorem matrices;
 - gap analyses for a specific paper;
 - source-version comparisons that affect formalization work.
 

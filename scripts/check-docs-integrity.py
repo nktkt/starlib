@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check ArkLib documentation integrity.
+"""Check Starlib documentation integrity.
 
 Checks:
 1. `CLAUDE.md` exists and is a symlink to `AGENTS.md`

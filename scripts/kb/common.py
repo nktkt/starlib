@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared helpers for ArkLib knowledge-base scripts."""
+"""Shared helpers for Starlib knowledge-base scripts."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_BIB_PATH = REPO_ROOT / "blueprint" / "src" / "references.bib"
 DEFAULT_REFERENCES_JSON = REPO_ROOT / "docs" / "kb" / "_generated" / "references.json"
 DEFAULT_CITATIONS_JSON = REPO_ROOT / "docs" / "kb" / "_generated" / "lean-citations.json"
-DEFAULT_LEAN_ROOT = REPO_ROOT / "ArkLib"
+DEFAULT_LEAN_ROOT = REPO_ROOT / "Starlib"
 
 
 @dataclass(frozen=True)

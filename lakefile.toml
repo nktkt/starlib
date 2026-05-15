@@ -1,6 +1,6 @@
-name = "Arklib"
+name = "Starlib"
 lintDriver = "batteries/runLinter"
-defaultTargets = ["ArkLib"]
+defaultTargets = ["Starlib"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -33,4 +33,4 @@ git = "https://github.com/Verified-zkEVM/CompPoly"
 rev = "067a22b6623a0d61f27deda02f8c8a0b8b339b33"
 
 [[lean_lib]]
-name = "ArkLib"
+name = "Starlib"

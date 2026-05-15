@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate a simplified top-level dependency graph for ArkLib.
+Generate a simplified top-level dependency graph for Starlib.
 This shows only the main categories and their relationships.
 """
 
@@ -17,7 +17,7 @@ def generate_top_level_graph(json_file: str, output_file: str):
     # Group modules by top-level category
     categories = defaultdict(set)
     for node in data['nodes']:
-        if node['id'].startswith('ArkLib.'):
+        if node['id'].startswith('Starlib.'):
             parts = node['id'].split('.')
             if len(parts) >= 2:
                 category = parts[1]
@@ -30,7 +30,7 @@ def generate_top_level_graph(json_file: str, output_file: str):
         source = edge['source']
         target = edge['target']
 
-        if source.startswith('ArkLib.') and target.startswith('ArkLib.'):
+        if source.startswith('Starlib.') and target.startswith('Starlib.'):
             source_cat = source.split('.')[1]
             target_cat = target.split('.')[1]
 
@@ -39,7 +39,7 @@ def generate_top_level_graph(json_file: str, output_file: str):
 
     # Generate DOT file
     with open(output_file, 'w') as f:
-        f.write("digraph ArkLibTopLevel {\n")
+        f.write("digraph StarlibTopLevel {\n")
         f.write("  rankdir=TB;\n")
         f.write("  node [shape=box, style=filled, fillcolor=lightblue, fontsize=12];\n")
         f.write("  edge [color=gray, penwidth=2];\n\n")
@@ -63,7 +63,7 @@ def generate_top_level_graph(json_file: str, output_file: str):
     print(f"Inter-category dependencies: {sum(len(deps) for deps in top_level_graph.values())}")
 
 def main():
-    parser = argparse.ArgumentParser(description='Generate top-level dependency graph for ArkLib')
+    parser = argparse.ArgumentParser(description='Generate top-level dependency graph for Starlib')
     parser.add_argument('input_json', help='Input JSON dependency file')
     parser.add_argument('output_dot', help='Output DOT file')
 

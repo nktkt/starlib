@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lint the ArkLib knowledge base for basic structural consistency."""
+"""Lint the Starlib knowledge base for basic structural consistency."""
 
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ SOURCES_DIR = REPO_ROOT / "docs" / "kb" / "sources"
 
 REQUIRED_PAPER_HEADINGS = [
     "## At A Glance",
-    "## What ArkLib Uses From This Paper",
-    "## Main ArkLib Touchpoints",
+    "## What Starlib Uses From This Paper",
+    "## Main Starlib Touchpoints",
     "## Source Access",
 ]
 

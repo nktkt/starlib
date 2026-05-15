@@ -1,15 +1,15 @@
 # Paper Audit: BCIKS20 Appendix A Rational Functions
 
-This page tracks the local ArkLib status of Appendix A of `BCIKS20`, which supplies the
+This page tracks the local Starlib status of Appendix A of `BCIKS20`, which supplies the
 rational-function and Hensel-lifting machinery used by the list-decoding branch of the
 Reed-Solomon proximity-gap formalization.
 
 ## Scope
 
 The relevant Lean surface is
-[`ArkLib/Data/Polynomial/RationalFunctions.lean`](../../../ArkLib/Data/Polynomial/RationalFunctions.lean).
+[`Starlib/Data/Polynomial/RationalFunctions.lean`](../../../Starlib/Data/Polynomial/RationalFunctions.lean).
 Downstream users include the BCIKS20 list-decoding agreement files under
-[`ArkLib/Data/CodingTheory/ProximityGap/BCIKS20/ListDecoding/`](../../../ArkLib/Data/CodingTheory/ProximityGap/BCIKS20/ListDecoding).
+[`Starlib/Data/CodingTheory/ProximityGap/BCIKS20/ListDecoding/`](../../../Starlib/Data/CodingTheory/ProximityGap/BCIKS20/ListDecoding).
 
 ## Status Legend
 

@@ -1,7 +1,7 @@
 # Knowledge Base Workflow
 
 Use this page when a task depends on understanding an external paper or other durable reference in
-ArkLib terms.
+Starlib terms.
 
 The operational rule is:
 
@@ -22,12 +22,12 @@ The operational rule is:
 3. Read any linked concept pages or audit pages.
 4. If the KB is missing the page, add the BibTeX entry first if needed, then scaffold the paper
    page and source metadata.
-5. If your work changes ArkLib's interpretation or coverage of a paper, update the KB in the same
+5. If your work changes Starlib's interpretation or coverage of a paper, update the KB in the same
    PR when practical.
 
 The current KB policy is:
 
-- every citation key used in `ArkLib/**/*.lean` should have at least a paper page stub;
+- every citation key used in `Starlib/**/*.lean` should have at least a paper page stub;
 - active or review-critical papers should have a non-stub page;
 - deep theorem matrices belong under `docs/kb/audits/`.
 
@@ -53,7 +53,7 @@ For local preparation of those fields, use:
 
 ```bash
 python3 ./scripts/kb/review_context.py \
-  --files ArkLib/ProofSystem/Fri/Spec/SingleRound.lean \
+  --files Starlib/ProofSystem/Fri/Spec/SingleRound.lean \
   --format review
 ```
 

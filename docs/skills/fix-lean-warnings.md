@@ -54,7 +54,7 @@ clean.
 ### Long File
 
 - Add `set_option linter.style.longFile N` near the top with a reasonable ceiling.
-- In ArkLib, `scripts/lint-style.py` tracks `ERR_NUM_LIN` via `scripts/style-exceptions.txt`.
+- In Starlib, `scripts/lint-style.py` tracks `ERR_NUM_LIN` via `scripts/style-exceptions.txt`.
   If you are keeping a large legacy file for now, add or refresh the matching watermark there too;
   the local `set_option linter.style.longFile N` does not silence the repo style script by itself.
 

@@ -1,6 +1,6 @@
-## Contributing to ArkLib
+## Contributing to Starlib
 
-We enthusiastically welcome contributions to ArkLib!
+We enthusiastically welcome contributions to Starlib!
 
 Whether you are fixing bugs, improving documentation, or adding new formalizations, your input is valuable. We particularly encourage contributions that address:
 
@@ -230,12 +230,12 @@ When referencing papers in Lean docstrings:
 
 ## Code of Conduct
 
-To ensure a welcoming and collaborative environment, ArkLib follows the principles outlined in the [mathlib Code of Conduct](https://github.com/leanprover-community/mathlib4/blob/master/CODE_OF_CONDUCT.md).
+To ensure a welcoming and collaborative environment, Starlib follows the principles outlined in the [mathlib Code of Conduct](https://github.com/leanprover-community/mathlib4/blob/master/CODE_OF_CONDUCT.md).
 
 By participating in this project (e.g., contributing code, opening issues, commenting in discussions), you agree to abide by its terms. Please treat fellow contributors with respect. Unacceptable behavior can be reported to the project maintainers.
 
 ## Licensing
 
-Like many other Lean projects, ArkLib is licensed under the terms of the Apache License 2.0 license. The full license text can be found in the [LICENSE](LICENSE) file.
+Like many other Lean projects, Starlib is licensed under the terms of the Apache License 2.0 license. The full license text can be found in the [LICENSE](LICENSE) file.
 
-By contributing to ArkLib, you agree that your contributions will be licensed under this same license. Ensure you are comfortable with these terms before submitting contributions.
+By contributing to Starlib, you agree that your contributions will be licensed under this same license. Ensure you are comfortable with these terms before submitting contributions.

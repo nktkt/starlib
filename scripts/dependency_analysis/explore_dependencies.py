@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Interactive script to explore ArkLib dependencies.
+Interactive script to explore Starlib dependencies.
 """
 
 import json
@@ -14,8 +14,8 @@ def load_dependencies(json_file: str):
 
 def show_module_info(data, module_name: str):
     """Show detailed information about a specific module."""
-    if not module_name.startswith('ArkLib.'):
-        module_name = f"ArkLib.{module_name}"
+    if not module_name.startswith('Starlib.'):
+        module_name = f"Starlib.{module_name}"
 
     # Find the module
     module_node = None
@@ -52,8 +52,8 @@ def show_module_info(data, module_name: str):
 
 def show_category_summary(data, category: str):
     """Show summary for a specific category."""
-    if not category.startswith('ArkLib.'):
-        category = f"ArkLib.{category}"
+    if not category.startswith('Starlib.'):
+        category = f"Starlib.{category}"
 
     modules = []
     for node in data['nodes']:
@@ -75,7 +75,7 @@ def show_top_dependencies(data, limit: int = 10):
     """Show modules with most dependencies."""
     dep_counts = defaultdict(int)
     for edge in data['edges']:
-        if edge['source'].startswith('ArkLib.'):
+        if edge['source'].startswith('Starlib.'):
             dep_counts[edge['source']] += 1
 
     sorted_modules = sorted(dep_counts.items(), key=lambda x: x[1], reverse=True)
@@ -87,10 +87,10 @@ def show_top_dependencies(data, limit: int = 10):
 
 def show_dependency_path(data, source: str, target: str):
     """Show dependency path between two modules."""
-    if not source.startswith('ArkLib.'):
-        source = f"ArkLib.{source}"
-    if not target.startswith('ArkLib.'):
-        target = f"ArkLib.{target}"
+    if not source.startswith('Starlib.'):
+        source = f"Starlib.{source}"
+    if not target.startswith('Starlib.'):
+        target = f"Starlib.{target}"
 
     # Simple BFS to find path
     visited = set()
@@ -118,7 +118,7 @@ def show_dependency_path(data, source: str, target: str):
 
 def interactive_mode(data):
     """Run interactive mode."""
-    print("ArkLib Dependency Explorer")
+    print("Starlib Dependency Explorer")
     print("=" * 30)
     print("Commands:")
     print("  info <module>     - Show module information")
@@ -153,7 +153,7 @@ def interactive_mode(data):
             print(f"Error: {e}")
 
 def main():
-    parser = argparse.ArgumentParser(description='Explore ArkLib dependencies')
+    parser = argparse.ArgumentParser(description='Explore Starlib dependencies')
     parser.add_argument('json_file', help='JSON dependency file')
     parser.add_argument('--info', help='Show info for specific module')
     parser.add_argument('--category', help='Show summary for specific category')

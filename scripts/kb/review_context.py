@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resolve ArkLib paper-review context from citation keys or Lean files."""
+"""Resolve Starlib paper-review context from citation keys or Lean files."""
 
 from __future__ import annotations
 

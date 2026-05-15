@@ -14,14 +14,14 @@ related_modules:
 
 ## At A Glance
 
-`BSS08` is a historical folding/division reference used in ArkLib's STIR folding development.
+`BSS08` is a historical folding/division reference used in Starlib's STIR folding development.
 It appears as supporting background rather than as the main protocol paper.
 
-## What ArkLib Uses From This Paper
+## What Starlib Uses From This Paper
 
 - A source for the proposition-level polynomial identities that STIR reuses.
 
-## Main ArkLib Touchpoints
+## Main Starlib Touchpoints
 
 
 ## Version Notes
@@ -29,9 +29,9 @@ It appears as supporting background rather than as the main protocol paper.
 - Although this is not the main STIR paper, it is part of the proof lineage for the folding layer
   currently being formalized.
 
-## Known Divergences From ArkLib
+## Known Divergences From Starlib
 
-- ArkLib reaches the relevant constructions through Mathlib's multivariate polynomial and Groebner
+- Starlib reaches the relevant constructions through Mathlib's multivariate polynomial and Groebner
   tooling instead of mirroring the original exposition directly.
 
 ## Open Formalization Gaps

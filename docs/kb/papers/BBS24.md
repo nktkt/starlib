@@ -7,29 +7,29 @@ bib_source: blueprint/src/references.bib
 source_metadata: ../sources/BBS24/metadata.yml
 status: seeded
 related_modules:
-  - ArkLib/ProofSystem/Sumcheck/Spec/General.lean
+  - Starlib/ProofSystem/Sumcheck/Spec/General.lean
 ---
 
 # BBS24
 
 ## At A Glance
 
-`BBS24` is ArkLib's current sum-check formal-verification reference.
+`BBS24` is Starlib's current sum-check formal-verification reference.
 It provides direct comparison context for the repo's sum-check specification layer.
 
-## What ArkLib Uses From This Paper
+## What Starlib Uses From This Paper
 
 - Background and comparison context for the sum-check protocol formalization.
 - A concrete external reference point for what a prior formalized sum-check development looks like.
 
-## Main ArkLib Touchpoints
+## Main Starlib Touchpoints
 
-- [`ArkLib/ProofSystem/Sumcheck/Spec/General.lean`](../../../ArkLib/ProofSystem/Sumcheck/Spec/General.lean)
+- [`Starlib/ProofSystem/Sumcheck/Spec/General.lean`](../../../Starlib/ProofSystem/Sumcheck/Spec/General.lean)
   cites `BBS24` in its module docstring.
 
-## Known Divergences From ArkLib
+## Known Divergences From Starlib
 
-- ArkLib's long-term architecture places sum-check inside a broader oracle-reduction and
+- Starlib's long-term architecture places sum-check inside a broader oracle-reduction and
   proof-system framework rather than formalizing it in isolation.
 - This makes the comparison useful, but not necessarily one-to-one at the API level.
 

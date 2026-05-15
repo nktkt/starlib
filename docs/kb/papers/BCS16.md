@@ -9,8 +9,8 @@ status: seeded
 related_concepts:
   - interactive-oracle-proofs
 related_modules:
-  - ArkLib/OracleReduction/Basic.lean
-  - ArkLib/OracleReduction/VectorIOR.lean
+  - Starlib/OracleReduction/Basic.lean
+  - Starlib/OracleReduction/VectorIOR.lean
 ---
 
 # BCS16
@@ -19,32 +19,32 @@ related_modules:
 
 `BCS16` is the current repository key used in the oracle-reduction layer for the original
 interactive oracle proof reference.
-It is foundational context for how ArkLib explains vector IOPs and related downstream
+It is foundational context for how Starlib explains vector IOPs and related downstream
 specializations.
 
-## What ArkLib Uses From This Paper
+## What Starlib Uses From This Paper
 
 - Historical grounding for the vector-IOP point of view mentioned in
-  [`ArkLib/OracleReduction/Basic.lean`](../../../ArkLib/OracleReduction/Basic.lean).
+  [`Starlib/OracleReduction/Basic.lean`](../../../Starlib/OracleReduction/Basic.lean).
 - Terminology for IOPs and the relationship between general oracle-reduction abstractions and the
   original vector-IOP setting.
 
-## Main ArkLib Touchpoints
+## Main Starlib Touchpoints
 
-- [`ArkLib/OracleReduction/Basic.lean`](../../../ArkLib/OracleReduction/Basic.lean) cites `BCS16`
+- [`Starlib/OracleReduction/Basic.lean`](../../../Starlib/OracleReduction/Basic.lean) cites `BCS16`
   when describing vector IOPs as the original IOP formulation.
-- [`ArkLib/OracleReduction/VectorIOR.lean`](../../../ArkLib/OracleReduction/VectorIOR.lean)
+- [`Starlib/OracleReduction/VectorIOR.lean`](../../../Starlib/OracleReduction/VectorIOR.lean)
   presents the corresponding specialization at the code level.
 
 ## Version Notes
 
 - `references.bib` currently contains both `IOPs` and `BCS16`, and the titles appear related.
-- Treat this page as a stable landing page for the key currently used in ArkLib source files.
+- Treat this page as a stable landing page for the key currently used in Starlib source files.
 - Revisit key normalization once the bibliography-cleanup policy is implemented.
 
-## Known Divergences From ArkLib
+## Known Divergences From Starlib
 
-- ArkLib's `OracleReduction` abstraction is broader than the original vector-IOP presentation.
+- Starlib's `OracleReduction` abstraction is broader than the original vector-IOP presentation.
 - The repo uses this paper mainly as conceptual lineage, not as a line-by-line formalization
   target.
 

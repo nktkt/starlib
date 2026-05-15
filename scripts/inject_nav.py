@@ -5,9 +5,9 @@ def get_relative_path(current_file, target_path):
     return os.path.relpath(target_path, os.path.dirname(current_file))
 
 GLOBAL_NAV_HTML = """
-<div id="arklib-global-nav">
+<div id="starlib-global-nav">
     <div class="container">
-        <a href="{root}index.html" class="logo">ArkLib</a>
+        <a href="{root}index.html" class="logo">Starlib</a>
         <div class="nav-links">
             <a href="{root}docs/">Documentation</a>
             <a href="{root}blueprint/">Blueprint (Web)</a>
@@ -41,7 +41,7 @@ def inject_nav(directory, root_dir):
                     with open(file_path, "r", encoding="utf-8") as f:
                         content = f.read()
 
-                    if "id=\"arklib-global-nav\"" in content:
+                    if "id=\"starlib-global-nav\"" in content:
                         continue # Already injected
 
                     # Inject CSS link before </head>

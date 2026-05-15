@@ -1,7 +1,7 @@
 # Paper Pages
 
 This directory contains canonical markdown pages for BibTeX keys that are cited from Lean files or
-are otherwise active in ArkLib development.
+are otherwise active in Starlib development.
 
 The naming convention is:
 
@@ -16,7 +16,7 @@ Examples:
 Each page should explain:
 
 - what the paper is;
-- which parts ArkLib uses;
+- which parts Starlib uses;
 - which modules currently depend on it or cite it;
-- where ArkLib intentionally differs from the paper;
+- where Starlib intentionally differs from the paper;
 - what formalization gaps remain.

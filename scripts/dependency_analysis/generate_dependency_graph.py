@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate dependency graph for ArkLib Lean files.
+Generate dependency graph for Starlib Lean files.
 This script parses import statements and creates a visual representation
 of the dependency relationships between modules.
 """
@@ -68,8 +68,8 @@ def build_dependency_graph(lean_files: List[str], root_dir: str) -> Dict[str, Li
         imports = parse_imports(file_path)
 
         for imp in imports:
-            # Handle both external (Mathlib) and internal (ArkLib) imports
-            if imp.startswith('ArkLib.'):
+            # Handle both external (Mathlib) and internal (Starlib) imports
+            if imp.startswith('Starlib.'):
                 # Internal import - add to graph
                 graph[imp].append(module_name)
             # Note: External imports like Mathlib are not added to internal graph
@@ -110,7 +110,7 @@ def find_cycles(graph: Dict[str, List[str]]) -> List[List[str]]:
 def generate_dot_graph(graph: Dict[str, List[str]], output_file: str):
     """Generate DOT format graph for Graphviz."""
     with open(output_file, 'w') as f:
-        f.write("digraph ArkLibDependencies {\n")
+        f.write("digraph StarlibDependencies {\n")
         f.write("  rankdir=TB;\n")
         f.write("  node [shape=box, style=filled, fillcolor=lightblue];\n")
         f.write("  edge [color=gray];\n\n")
@@ -122,7 +122,7 @@ def generate_dot_graph(graph: Dict[str, List[str]], output_file: str):
             all_nodes.update(deps)
 
         for node in sorted(all_nodes):
-            if node.startswith('ArkLib.'):
+            if node.startswith('Starlib.'):
                 f.write(f'  "{node}" [fillcolor=lightgreen];\n')
             else:
                 f.write(f'  "{node}";\n')
@@ -151,7 +151,7 @@ def generate_json_graph(graph: Dict[str, List[str]], output_file: str):
     for node in sorted(all_nodes):
         node_data = {
             "id": node,
-            "type": "internal" if node.startswith('ArkLib.') else "external"
+            "type": "internal" if node.startswith('Starlib.') else "external"
         }
         graph_data["nodes"].append(node_data)
 
@@ -169,13 +169,13 @@ def generate_json_graph(graph: Dict[str, List[str]], output_file: str):
 def generate_text_summary(graph: Dict[str, List[str]], output_file: str):
     """Generate human-readable text summary of dependencies."""
     with open(output_file, 'w') as f:
-        f.write("ArkLib Dependency Summary\n")
+        f.write("Starlib Dependency Summary\n")
         f.write("=" * 50 + "\n\n")
 
         # Group by top-level modules
         top_level = defaultdict(list)
         for module in graph:
-            if module.startswith('ArkLib.'):
+            if module.startswith('Starlib.'):
                 parts = module.split('.')
                 if len(parts) >= 3:
                     top_level[parts[1]].append(module)
@@ -195,11 +195,11 @@ def generate_text_summary(graph: Dict[str, List[str]], output_file: str):
         f.write("-" * 40 + "\n")
         sorted_modules = sorted(graph.items(), key=lambda x: len(x[1]), reverse=True)
         for module, deps in sorted_modules[:20]:
-            if module.startswith('ArkLib.'):
+            if module.startswith('Starlib.'):
                 f.write(f"{module}: {len(deps)} dependencies\n")
 
 def main():
-    parser = argparse.ArgumentParser(description='Generate dependency graph for ArkLib')
+    parser = argparse.ArgumentParser(description='Generate dependency graph for Starlib')
     parser.add_argument('--root', default='.', help='Root directory (default: current)')
     parser.add_argument('--output-dir', default='dependency_graphs', help='Output directory for graphs')
     parser.add_argument('--format', choices=['dot', 'json', 'text', 'all'], default='all',
@@ -235,24 +235,24 @@ def main():
 
     # Generate outputs
     if args.format in ['dot', 'all']:
-        dot_file = os.path.join(output_dir, 'arklib_dependencies.dot')
+        dot_file = os.path.join(output_dir, 'starlib_dependencies.dot')
         generate_dot_graph(graph, dot_file)
         print(f"Generated DOT graph: {dot_file}")
 
     if args.format in ['json', 'all']:
-        json_file = os.path.join(output_dir, 'arklib_dependencies.json')
+        json_file = os.path.join(output_dir, 'starlib_dependencies.json')
         generate_json_graph(graph, json_file)
         print(f"Generated JSON graph: {json_file}")
 
     if args.format in ['text', 'all']:
-        text_file = os.path.join(output_dir, 'arklib_dependencies.txt')
+        text_file = os.path.join(output_dir, 'starlib_dependencies.txt')
         generate_text_summary(graph, text_file)
         print(f"Generated text summary: {text_file}")
 
     print(f"\nAll outputs saved to: {output_dir}")
     print("\nTo visualize the DOT file:")
-    print("  dot -Tpng arklib_dependencies.dot -o arklib_dependencies.png")
-    print("  dot -Tsvg arklib_dependencies.dot -o arklib_dependencies.svg")
+    print("  dot -Tpng starlib_dependencies.dot -o starlib_dependencies.png")
+    print("  dot -Tsvg starlib_dependencies.dot -o starlib_dependencies.svg")
 
 if __name__ == "__main__":
     main()

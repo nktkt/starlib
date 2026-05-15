@@ -126,7 +126,7 @@ display = {
     },
 }
 ordered_labels = ["clean_build", "warm_rebuild", "test_path"]
-repo_prefixes = ("ArkLib",)
+repo_prefixes = ("Starlib",)
 
 
 def load_records(path: pathlib.Path) -> dict[str, dict]:

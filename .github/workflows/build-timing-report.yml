@@ -29,7 +29,7 @@ jobs:
           script: |
             const { owner, repo } = context.repo;
             const run = context.payload.workflow_run;
-            const artifactName = 'arklib-build-timing-data';
+            const artifactName = 'starlib-build-timing-data';
 
             let pullNumber = run.pull_requests?.[0]?.number;
             if (!pullNumber) {
@@ -230,7 +230,7 @@ jobs:
           fi
           cat "$BUILD_TIMING_REPORT" >> "$GITHUB_STEP_SUMMARY"
           {
-            echo '<!-- arklib-build-timing-report -->'
+            echo '<!-- starlib-build-timing-report -->'
             echo
             cat "$BUILD_TIMING_REPORT"
           } > "$BUILD_TIMING_COMMENT"
@@ -243,7 +243,7 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const marker = '<!-- arklib-build-timing-report -->';
+            const marker = '<!-- starlib-build-timing-report -->';
             const body = fs.readFileSync(process.env.BUILD_TIMING_COMMENT, 'utf8');
             const { owner, repo } = context.repo;
             const issue_number = Number('${{ steps.timing-context.outputs.pr-number }}');

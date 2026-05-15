@@ -16,22 +16,22 @@ In the longer term, the goal is to verify functional equivalence between executa
 
 ## Library Structure
 
-The core is a mechanized theory of Interactive Oracle Reductions, located under `ArkLib/OracleReduction/`:
+The core is a mechanized theory of Interactive Oracle Reductions, located under `Starlib/OracleReduction/`:
 
 1. An **IOR** (`OracleReduction` in the formalization) is an interactive protocol between a prover and a verifier that reduces a relation `R₁` on public statement and private witness to another relation `R₂`.
 2. The verifier does not see prover messages in the clear, but can make oracle queries against a specified oracle interface (e.g. vector entries, polynomial evaluations).
 3. IORs can be **sequentially composed** when relations are compatible (`R₁ ⇒ R₂`, `R₂ ⇒ R₃`) and can be **lifted** from a simple context into a larger virtual context. These operations let us construct protocols such as Plonk from sub-routines (zero-check, permutation check, quotienting) and derive end-to-end security from component security.
 4. After specifying an IOR, we obtain a non-interactive argument via the BCS transform (replacing oracle messages with commitments plus opening arguments) followed by Fiat-Shamir.
 
-Proof systems built on top of this theory live under `ArkLib/ProofSystem/`, with commitment schemes under `ArkLib/CommitmentScheme/`.
+Proof systems built on top of this theory live under `Starlib/ProofSystem/`, with commitment schemes under `Starlib/CommitmentScheme/`.
 
 ### Repository Layout
 
-- `ArkLib/Data/` — reusable mathematics, coding theory, polynomials, supporting definitions.
-- `ArkLib/OracleReduction/` — core IOR abstractions and security theory.
-- `ArkLib/ProofSystem/` — protocol formalizations built on the core.
-- `ArkLib/CommitmentScheme/` — commitments and opening arguments.
-- `ArkLib/ToMathlib/` — local extensions intended for upstreaming.
+- `Starlib/Data/` — reusable mathematics, coding theory, polynomials, supporting definitions.
+- `Starlib/OracleReduction/` — core IOR abstractions and security theory.
+- `Starlib/ProofSystem/` — protocol formalizations built on the core.
+- `Starlib/CommitmentScheme/` — commitments and opening arguments.
+- `Starlib/ToMathlib/` — local extensions intended for upstreaming.
 - `blueprint/` — design documents and bibliography.
 - `scripts/` — repository utilities (build, lint, validation).
 
@@ -80,4 +80,4 @@ See [`LICENSE`](./LICENSE) for license terms. Upstream attribution and authors a
 
 ## Acknowledgements
 
-`starlib` builds directly on the work of the [ArkLib](https://github.com/Verified-zkEVM/ArkLib) project by the [verified-zkEVM](https://verified-zkevm.org/) effort. Many thanks to the original authors and contributors.
+`starlib` builds directly on the work of the [Starlib](https://github.com/Verified-zkEVM/ArkLib) project by the [verified-zkEVM](https://verified-zkevm.org/) effort. Many thanks to the original authors and contributors.

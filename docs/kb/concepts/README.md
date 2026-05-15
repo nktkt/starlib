@@ -1,6 +1,6 @@
 # Concept Pages
 
-Concept pages synthesize across multiple papers and ArkLib modules.
+Concept pages synthesize across multiple papers and Starlib modules.
 
 Use this directory for topics such as:
 
