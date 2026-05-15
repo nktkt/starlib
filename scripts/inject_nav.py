@@ -12,7 +12,7 @@ GLOBAL_NAV_HTML = """
             <a href="{root}docs/">Documentation</a>
             <a href="{root}blueprint/">Blueprint (Web)</a>
             <a href="{root}blueprint.pdf">Blueprint (PDF)</a>
-            <a href="https://github.com/Verified-zkEVM/ArkLib" target="_blank">GitHub</a>
+            <a href="https://github.com/nktkt/starlib" target="_blank">GitHub</a>
         </div>
     </div>
 </div>
