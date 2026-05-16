@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: starlib documentation site
+    url: https://nktkt.github.io/starlib/
+    about: Browse the rendered API docs, blueprint, and project pages.
+  - name: Contribution guide
+    url: https://github.com/nktkt/starlib/blob/main/CONTRIBUTING.md
+    about: Style, naming, docstring, citation, and large-contribution conventions.

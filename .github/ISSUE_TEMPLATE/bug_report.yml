@@ -1,0 +1,64 @@
+name: Bug report
+description: Report something that breaks the build, a proof, or a script.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: A clear and concise description of the problem.
+      placeholder: "lake build fails on Starlib/... with ..."
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: Steps to reproduce. Include the exact commands you ran.
+      render: shell
+      placeholder: |
+        git clone https://github.com/nktkt/starlib.git
+        cd starlib
+        lake exe cache get
+        lake build
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What did you expect to happen?
+    validations:
+      required: false
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour / error output
+      description: Paste error messages, stack traces, or relevant log output.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: lean-version
+    attributes:
+      label: Lean / Lake version
+      description: Output of `lean --version` and `lake --version`.
+      placeholder: "Lean 4.29.0, Lake 5.0.0"
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: starlib commit
+      description: Output of `git rev-parse HEAD`.
+      placeholder: "abc1234"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS / platform
+      placeholder: "macOS 14.5 (arm64), Ubuntu 24.04, ..."
+    validations:
+      required: true

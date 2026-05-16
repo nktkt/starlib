@@ -1,8 +1,19 @@
 # starlib
 
+[![CI](https://github.com/nktkt/starlib/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nktkt/starlib/actions/workflows/ci.yml)
+[![Pages](https://github.com/nktkt/starlib/actions/workflows/docs.yml/badge.svg?branch=main)](https://nktkt.github.io/starlib/)
+[![Lean 4](https://img.shields.io/badge/Lean-4.29.0-blue?logo=leanprover)](./lean-toolchain)
+[![License](https://img.shields.io/github/license/nktkt/starlib)](./LICENSE)
+
 A Lean 4 library for formally verifying **succinct non-interactive arguments of knowledge** (SNARKs), with a focus on modular and composable specifications and security proofs.
 
 This project is derived from [ArkLib](https://github.com/Verified-zkEVM/ArkLib) and continues development under a new name.
+
+- 🌐 Site & docs: <https://nktkt.github.io/starlib/>
+- 📘 Blueprint (web): <https://nktkt.github.io/starlib/blueprint/>
+- 📄 Blueprint (PDF): <https://nktkt.github.io/starlib/blueprint.pdf>
+- 🚀 Quickstart: [`docs/getting-started.md`](docs/getting-started.md)
+- 🔱 Fork notes: [`docs/FORK.md`](docs/FORK.md)
 
 ## Overview
 
@@ -48,16 +59,19 @@ Components currently under active development include:
 
 ## Getting Started
 
-Prerequisites: a working [Lean 4 / Lake](https://leanprover.github.io/) toolchain. See `lean-toolchain` for the pinned version.
+Prerequisites: a working [Lean 4 / Lake](https://leanprover.github.io/) toolchain via [`elan`](https://github.com/leanprover/elan). The pinned version lives in [`lean-toolchain`](./lean-toolchain) and is picked up automatically.
 
 ```bash
-# Fetch the Mathlib build cache (recommended on a cold clone)
+git clone https://github.com/nktkt/starlib.git
+cd starlib
+
+# Fetch precompiled Mathlib / dependency caches (saves ~30 min on first build)
 lake exe cache get
 
-# Build the project
+# Build the whole library
 lake build
 
-# Run the convenience validation script
+# Routine local validation (mirrors what CI runs)
 ./scripts/validate.sh
 ```
 
@@ -65,14 +79,48 @@ Optional checks:
 
 ```bash
 ./scripts/validate.sh --lint    # Lean style linting
-./scripts/validate.sh --docs    # Docstring / docs checks
-./scripts/validate.sh --site    # Blueprint / site output
+./scripts/validate.sh --docs    # Build doc-gen4 API docs
+./scripts/validate.sh --site    # Build blueprint + website output
 ```
+
+See [`docs/getting-started.md`](docs/getting-started.md) for the full on-ramp.
+
+## Using starlib as a dependency
+
+Add the library to another Lean 4 project's `lakefile.toml`:
+
+```toml
+[[require]]
+name = "Starlib"
+git = "https://github.com/nktkt/starlib"
+rev = "main"   # pin to a specific commit SHA in production
+```
+
+Then import the modules you need:
+
+```lean
+import Starlib.OracleReduction.Composition
+import Starlib.ProofSystem.Sumcheck.Basic
+```
+
+The Lean toolchain version of your project must match the one pinned in [`lean-toolchain`](./lean-toolchain).
 
 ## Dependencies
 
 - [Mathlib](https://github.com/leanprover-community/mathlib4) — Lean 4 mathematical library.
-- [VCV-io](https://github.com/dtumad/VCV-io) — verified computation framework.
+- [VCV-io](https://github.com/Verified-zkEVM/VCV-io) — verified computation framework.
+- [CompPoly](https://github.com/Verified-zkEVM/CompPoly) — computational polynomial primitives.
+- [doc-gen4](https://github.com/leanprover/doc-gen4), [checkdecls](https://github.com/PatrickMassot/checkdecls) — documentation and declaration linting.
+
+## Contributing
+
+Contributions are very welcome. Before opening a pull request, please:
+
+1. Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) for style, naming, and citation conventions.
+2. Make sure `./scripts/validate.sh` passes locally.
+3. If you added or removed `.lean` files under `Starlib/`, regenerate the umbrella import file with `./scripts/update-lib.sh`.
+
+Issue and pull request templates live under [`.github/`](./.github/).
 
 ## License
 
@@ -80,4 +128,4 @@ See [`LICENSE`](./LICENSE) for license terms. Upstream attribution and authors a
 
 ## Acknowledgements
 
-`starlib` builds directly on the work of the [Starlib](https://github.com/Verified-zkEVM/ArkLib) project by the [verified-zkEVM](https://verified-zkevm.org/) effort. Many thanks to the original authors and contributors.
+`starlib` builds directly on the work of the [ArkLib](https://github.com/Verified-zkEVM/ArkLib) project by the [verified-zkEVM](https://verified-zkevm.org/) effort. Many thanks to the original authors and contributors.

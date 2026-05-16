@@ -12,6 +12,12 @@ jobs:
   lean-release-tag:
     name: Add Lean release tag
     runs-on: ubuntu-latest
+    # The upstream action computes `git log BEFORE..AFTER` to find what changed.
+    # On the very first push (or any push where `github.event.before` is the
+    # all-zero SHA) that range is invalid and the action exits with code 128.
+    # Skip the job in that case so the workflow does not show up as red on a
+    # fresh clone or a force-push to a new branch.
+    if: ${{ github.event.before != '0000000000000000000000000000000000000000' }}
     permissions:
       contents: write
     steps:

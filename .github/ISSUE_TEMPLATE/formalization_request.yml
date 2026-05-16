@@ -1,0 +1,51 @@
+name: Formalization request
+description: Propose a new protocol, lemma, or refactor to formalize.
+title: "formalization: "
+labels: ["formalization", "good first issue"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What should be formalized?
+      description: Short description of the protocol / theorem / refactor.
+      placeholder: "Sum-check soundness for sparse multilinear polynomials"
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Papers, blueprint sections, or existing modules to start from.
+      placeholder: |
+        - [LFKN92] Section 4
+        - blueprint/src/oracle_reductions/sumcheck.tex
+        - Starlib/ProofSystem/Sumcheck/Basic.lean
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: Proposed approach (optional)
+      description: Sketch of definitions or proof strategy if you have one.
+    validations:
+      required: false
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority hint
+      options:
+        - blocker (other work depends on it)
+        - high (would unblock a near-term goal)
+        - normal
+        - nice-to-have
+    validations:
+      required: true
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: Pre-flight
+      options:
+        - label: I have searched existing issues and the blueprint for duplicates.
+          required: true
+        - label: I am willing to author a blueprint section before opening a PR (recommended for large efforts — see [`CONTRIBUTING.md`](../../CONTRIBUTING.md)).
+          required: false
