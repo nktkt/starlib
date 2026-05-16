@@ -1,71 +1,118 @@
 # Roadmap
 
-We provide here a list of projects and extensions to Starlib. Please note that this list is extensive and covers more than our immediate priorities. This list will be updated as items are taken off into immediate issues to be worked on.
+This document describes where `starlib` is heading and what kinds of contributions are most valuable. It is intentionally broader than the immediate issue tracker — items here graduate into issues once a concrete owner or design exists.
 
-## General Theory
+This roadmap is **living**: please open a PR if priorities shift or if a section becomes stale.
 
-### 1. The BCS & Fiat-Shamir Transform
+## North Star
 
-### 2. Zero-Knowledge
+A modular, machine-checked theory of modern SNARKs in Lean 4, with:
 
-### 3. Rewinding Knowledge Soundness
+- Executable, composable specifications of every protocol component (IOR → committed IOR → non-interactive argument).
+- Generic completeness and round-by-round knowledge-soundness theorems that survive composition and lifting.
+- A clear bridge from a Lean specification to deployed Rust implementations (via [hax](https://github.com/cryspen/hax)), so that production proof systems can be tied back to their formal model.
 
-### 4. The Algebraic Group Model
+starlib continues the trajectory set by [ArkLib](https://github.com/Verified-zkEVM/ArkLib) and reuses its mechanized core; see [`docs/FORK.md`](docs/FORK.md) for the relationship.
 
-### 5. Mechanized Adversary Runtime
+## Status Snapshot — 2026-05-16
 
+- `lake build` and `./scripts/validate.sh` are green on `main` (CI on every push).
+- The IOR core (`Starlib/OracleReduction/`) and composition / lifting interfaces are usable end-to-end.
+- The protocols listed in **Active formalizations** below build but still contain `sorry`s — see each module's docstring for the current gap.
+- The blueprint is published at <https://nktkt.github.io/starlib/blueprint/> alongside the auto-generated API docs.
 
-## Proof Systems
+## Milestones
 
-### 1. FRI, STIR, WHIR
+The roadmap is organized as overlapping milestones. Items inside a milestone may run in parallel; later milestones build on earlier ones.
 
-Note that this item is under active development.
+### M1 — Harden the active formalizations *(in flight)*
 
-### 2. Binary Tower Fields and Binius.
+Close the existing `sorry`s in active protocols and supporting modules, in priority order:
 
-Note that this item is under active development.
+1. Sum-Check Protocol — complete round-by-round knowledge soundness.
+2. Coding-theory prerequisites used by FRI / STIR / WHIR:
+   - Proximity-gap and correlated-agreement results.
+   - Berlekamp–Welch existence / condition lemmas already drafted in `Starlib/Data/CodingTheory/BerlekampWelch/`.
+3. Merkle trees and the `SimpleRO` commitment scheme.
+4. Spartan: matrix-form R1CS, `Sparse` MV polynomial helpers, and the main theorem in `Starlib/ProofSystem/Spartan/`.
+5. FRI / STIR / WHIR soundness — depends on (2).
+6. Binius (binary tower fields, ring switching, FRI-Binius, basefold) — depends on (2).
 
-### 3. Twist & Shout
+Cross-cutting cleanup that supports M1:
 
-### 4. Pairing DLog based commitment schemes
+- Eliminate non-`sorry` warnings under `Starlib/Data/` (the warning budget is enforced in CI via `scripts/check-warning-log.py`).
+- Stabilize `Starlib/Data/Polynomial/` and `Starlib/Data/MvPolynomial/` APIs before downstream modules accrete more callers.
+- Tighten naming and docstrings per [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-### 5. Plonk and its variants
+### M2 — Transforms end-to-end
 
-### 6. Folding Schemes
+Turn an IOR specification into a non-interactive argument with mechanized security:
 
-## Miscellaneous
+- **(Interactive) BCS transform**: materialize message oracles via functional commitments, batched opening arguments, and prove security generically.
+- **Fiat-Shamir (duplex-sponge)**: model cryptographic sponges; prove security in the random-oracle model; integrate with `VCV-io`'s adversary abstraction.
+- Worked examples: lift Sum-Check and at least one polynomial commitment (Merkle / KZG) end-to-end through the pipeline.
 
-### 1. The PCP Theorem
+### M3 — New protocol coverage
 
-It would be nice to use the theories in Starlib to prove foundational results such as the PCP theorem. We imagine that it is within reach to formalize the original proofs (using sum-check, multivariate low-degree tests, and proof composition), and also the quasilinear-length PCP by Ben-Sasson & Sudan.
+Once M1/M2 are stable, broaden the protocol surface:
 
-## Supporting Operations
+- **Plonk and its variants** built from zero-check / permutation-check / quotienting sub-routines via the lifting interface.
+- **Folding schemes** (Nova, ProtoStar, CycleFold) on top of the IOR core.
+- **Twist & Shout** lookup arguments.
+- **Pairing / DLog-based** commitment schemes beyond KZG.
 
-The below are content for an older version of the roadmap. Some of these contents are being actively worked on (especially computable polynomials).
+### M4 — Bridge to extracted implementations
 
-  - [ ] [Computable Univariate Polynomials](Starlib/Data/UniPoly)
-    - [x] Define `UniPoly` as the type of univariate polynomials with computable representations (interally as an `Array` of coefficients). Define operations on `UniPoly` as operations on the underlying `Array` of coefficients.
-    - [x] Define an equivalence relation on `UniPoly` that says two `UniPoly`s are equivalent iff they are equal up to zero-padding. Show that this is an equivalence relation.
-    - [ ] Show that operations on `UniPoly` descends to the quotient (i.e. are the same up to zero-padding). Show that the quotient is isomorphic as semirings to `Polynomial` in `Mathlib`. Show that the same functions (e.g. `eval`) on `UniPoly` are the same as those of `Polynomial`.
-    - [ ] For more efficient evaluation, and use in univariate-based SNARKs, define the coefficient representation of `UniPoly` (on `2`-adic roots of unity), and show conversions between the coefficient and evaluation representations.
-  - [ ] [Computable Multilinear Polynomials](Starlib/Data/MlPoly)
-    - [ ] Define `MlPoly` as the type of multilinear polynomials with computable representations (internally as an `Array` of coefficients). Define operations on `MlPoly` as operations on the underlying `Array` of coefficients.
-    - [ ] Define alternative definition of `MlPoly` where the evaluations on the hypercube are stored instead of the coefficients. Define conversions between the two definitions, and show that they commute with basic operations.
-      - [ ] Will need to expand `Mathlib`'s support for indexing by bits (i.e. further develop `BitVec`).
-    - [ ] Define an equivalence relation on `MlPoly` that says two `MlPoly`s are equivalent iff they are equal up to zero-padding. Show that this is an equivalence relation. Show that operations on `MlPoly` descends to the quotient.
-    - [ ] Define & prove a module isomorphism between the quotient of `MlPoly` by the equivalence relation and `MvPolynomial` whose individual degrees are restricted to be at most 1.
-  - [ ] [Extensions to Multivariate Polynomials in `Mathlib`](Starlib/Data/MvPolynomial)
-    - [ ] [`Interpolation.lean`](Starlib/Data/MvPolynomial/Interpolation.lean)
-      - [ ] Develop the theory of interpolating multivariate polynomials given their values on a `n`-dimensional grid of points.
-      - [ ] Specialize this theory to the case of multilinear polynomials (then merge with [`Multilinear.lean`](Starlib/Data/MvPolynomial/Multilinear.lean)).
-        - There is some subtlety here in the sense that general interpolation requires a field (for inverses of Lagrange coefficients), but multilinear interpolation/extension only requires a ring (since the coefficients are just `1`). We may need to develop multilinear theory for non-fields (for Binius).
-  - [ ] [Coding Theory](Starlib/Data/CodingTheory)
-    - [ ] Define and develop basic results on linear codes.
-    - [ ] Define basic codes such as Reed-Solomon.
-    - [ ] Prove proximity gap and interleaved distance results (up to one-third of the unique decoding distance).
-  - [ ] [Binary Tower Fields](Starlib/Data/BinaryTowerField)
-    - [ ] Define iterated quadratic extensions of the binary field (Wiedermann construction), and prove that the resulting ring is a field.
-    - [ ] Define efficient representation of elements in a binary tower field (using `BitVec`), efficient operations on them (see Binius paper), and prove that the resulting structure is a field isomorphic to the definition above.
-  - [ ] [Large Scalar Fields used in Curves](Starlib/Data/ScalarPrimeField)
-    - [ ] Low-priority for now.
-    - [ ] Development on this should be done over at [`FFaCiL`](https://github.com/argumentcomputer/FFaCiL.lean/tree/main).
+- Prototype `hax` extraction for a single protocol (likely Sum-Check) and prove functional equivalence with a Rust implementation.
+- Define a reproducible "spec ↔ impl" testing harness so other protocols can adopt the same pattern.
+- Track upstream changes in `Mathlib`, `VCV-io`, `CompPoly`, and `hax`; surface breaking changes via the existing `update.yml` Dependabot-style workflow.
+
+## Cross-cutting themes
+
+These are not milestones — they run continuously alongside M1–M4.
+
+### General theory
+
+- Zero-knowledge for IORs and their compositions.
+- Rewinding-based knowledge soundness.
+- The Algebraic Group Model (AGM).
+- Mechanized adversary runtime / concrete-security accounting.
+- Probabilistic program-logic support via Bluebell (in our fork of [iris-lean](https://github.com/Verified-zkEVM/iris-lean)).
+
+### Supporting math (`Starlib/Data/`)
+
+- **Computable univariate polynomials** (`Starlib/Data/Polynomial/`): an `Array`-backed `UniPoly` quotiented by zero-padding, isomorphic as a semiring to `Polynomial`, with coefficient / evaluation representations on 2-adic roots of unity.
+- **Computable multilinear polynomials** (`Starlib/Data/MvPolynomial/`): an `Array`-backed `MlPoly` with both coefficient and hypercube-evaluation representations, plus an isomorphism with `MvPolynomial` restricted to individual degree ≤ 1.
+- **Interpolation** (`Starlib/Data/MvPolynomial/Interpolation.lean`): multivariate interpolation on `n`-dimensional grids; specialize to multilinear extension over rings (needed for Binius).
+- **Coding theory** (`Starlib/Data/CodingTheory/`): linear codes, Reed–Solomon, proximity-gap and interleaved-distance results up to one-third of the unique decoding distance.
+- **Binary tower fields** (`Starlib/Data/Field/`): iterated quadratic extensions (Wiedemann), `BitVec`-backed elements, efficient operations per the Binius paper.
+- **Large scalar fields** for elliptic curves — low priority; coordinate with [`FFaCiL`](https://github.com/argumentcomputer/FFaCiL.lean/tree/main) rather than reinventing.
+
+### Tooling and developer experience
+
+- Keep `./scripts/validate.sh` the canonical local pre-PR check, mirroring CI.
+- Reduce the cold-build time on CI (currently ~24 min for `CI`, ~80 min for the docs deploy when caches are cold).
+- Iterate on the build-timing report under `.github/workflows/build-timing-report.yml` so PRs surface regressions early.
+- Improve `doc-gen4` output ergonomics and keep the blueprint links current.
+
+### Knowledge base and citations
+
+- Continue promoting paper notes into `docs/kb/papers/` whenever a Lean module cites a new reference.
+- Use `docs/kb/audits/` for "paper-to-Lean" matrices that show which lemmas have machine-checked counterparts.
+
+## Stretch goals
+
+These are valuable but currently out of scope until the milestones above stabilize.
+
+- **The PCP theorem**: original (sum-check + multivariate low-degree tests + proof composition) and the quasilinear-length variant of Ben-Sasson & Sudan, both expressible inside the IOR framework.
+- **Concrete-security calculator**: a Lean-callable tool that, given a composition of IORs with named parameters, produces a concrete soundness bound and recommended parameter set.
+- **Cross-prover compatibility tests**: take a `starlib` Sum-Check transcript and verify it with a third-party Rust implementation (and vice versa), as a sanity check for the extracted bridge.
+
+## How to take something on
+
+1. Pick an item that matches your interest and scan the linked module / blueprint section.
+2. Open an issue using the **Formalization request** template under [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/formalization_request.yml) so the design is visible.
+3. For non-trivial work, draft a blueprint entry under `blueprint/src/` first — this is how the project keeps Lean code and design rationale aligned (see [`CONTRIBUTING.md`](CONTRIBUTING.md) for the blueprint workflow).
+4. Run `./scripts/validate.sh` locally before pushing; CI mirrors it.
+
+If you spot an item that should be added, removed, or re-prioritized in this roadmap, just open a PR editing this file — that is the lowest-friction signal of changing priorities.
